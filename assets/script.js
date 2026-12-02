@@ -238,6 +238,17 @@ function openLetter(i, c, isPublic) {
     el.textContent = p;
     body.appendChild(el);
   });
+  if (c.image) {
+    const img = document.createElement("img");
+    img.src = c.image;
+    img.alt = c.imageAlt || "";
+    img.style.display = "block";
+    img.style.maxWidth = "100%";
+    img.style.maxHeight = "30vh";
+    img.style.objectFit = "contain";
+    img.style.margin = "1rem auto 0";
+    body.appendChild(img);
+  }
   if (typeof dlg.showModal === "function") dlg.showModal();
   else dlg.setAttribute("open", "");
 }
