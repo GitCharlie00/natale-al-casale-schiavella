@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # ogni notte alle 00:05 ora italiana (23:05 UTC): apre le sorprese del giorno
-    - cron: "5 23 * * *"
+    # GitHub spesso ritarda (anche di ore) i job pianificati, quindi si riprova ogni ora:
+    # la prima esecuzione dopo mezzanotte (ora italiana) apre la sorpresa del giorno
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
