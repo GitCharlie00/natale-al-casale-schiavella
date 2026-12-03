@@ -6,7 +6,8 @@ on:
   schedule:
     # GitHub spesso ritarda (anche di ore) i job pianificati, quindi si riprova ogni ora:
     # la prima esecuzione dopo mezzanotte (ora italiana) apre la sorpresa del giorno
-    - cron: "7 * * * *"
+    # (minuti "strani" apposta: allo scoccare dell'ora GitHub è sovraccarico e salta i job)
+    - cron: "13,33,53 * * * *"
   workflow_dispatch:
 
 permissions:
